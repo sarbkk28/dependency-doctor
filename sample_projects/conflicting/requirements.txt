@@ -1,0 +1,8 @@
+# Intentional problems for demos and tests
+requests==2.19.0        # old; pulls urllib3<1.24, known advisories
+urllib3>=2.0            # conflicts with requests 2.19's urllib3 pin
+pandas==2.2.0
+numpy<1.22              # pandas 2.2.0 needs numpy>=1.26 on Python 3.12
+fastapi==0.115.0
+fastapi>=0.110          # duplicate declaration
+not a valid line!!      # malformed
