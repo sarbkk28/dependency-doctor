@@ -7,7 +7,7 @@ import tomllib
 from packaging.requirements import InvalidRequirement, Requirement
 from packaging.utils import canonicalize_name
 
-from .types import DeclaredDep, ParseError, ParseResult
+from .entities import DeclaredDep, ParseError, ParseResult
 
 
 def _strip_comment(line: str) -> str:

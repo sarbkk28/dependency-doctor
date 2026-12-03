@@ -15,6 +15,8 @@ Picking one version per package so that all constraints hold is a search problem
 2. BFS through `requires_dist`, intersecting specifiers per package; pick the highest version matching the intersection.
 3. If the intersection is empty, record a conflict with every contributing (parent, specifier) pair.
 
+4. If a package was already picked and a later demand rules that version out but another version fits everyone, the pick was premature: remember the combined constraint and restart the BFS ("learned constraints", max 20 restarts). Test: `test_compatible_diamond_restarts_instead_of_false_conflict`.
+
 Consequence: a conflict reported here *may* be avoidable by choosing an older parent version. The report says "conflict under latest-compatible selection", not "unsatisfiable". Backtracking is a stretch goal.
 
 ## D-004 OSV directly instead of pip-audit
