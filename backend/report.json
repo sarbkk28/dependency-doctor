@@ -1,0 +1,841 @@
+{
+  "tool": "DependencyDoctor",
+  "generated_at": "2026-12-03T13:27:46+00:00",
+  "manifest": "requirements.txt",
+  "target_environment": "CPython 3.12, Linux x86_64",
+  "summary": {
+    "declared": 6,
+    "resolved_packages": 18,
+    "transitive": 13,
+    "parse_errors": 1,
+    "conflicts": 3,
+    "cycles": 0,
+    "vulnerabilities": 15,
+    "upgrades_suggested": 4
+  },
+  "parse": {
+    "deps": [
+      {
+        "name": "requests",
+        "specifier": "==2.19.0",
+        "extras": [],
+        "marker": null,
+        "line": 2,
+        "raw": "requests==2.19.0        # old; pulls urllib3<1.24, known advisories"
+      },
+      {
+        "name": "urllib3",
+        "specifier": ">=2.0",
+        "extras": [],
+        "marker": null,
+        "line": 3,
+        "raw": "urllib3>=2.0            # conflicts with requests 2.19's urllib3 pin"
+      },
+      {
+        "name": "pandas",
+        "specifier": "==2.2.0",
+        "extras": [],
+        "marker": null,
+        "line": 4,
+        "raw": "pandas==2.2.0"
+      },
+      {
+        "name": "numpy",
+        "specifier": "<1.22",
+        "extras": [],
+        "marker": null,
+        "line": 5,
+        "raw": "numpy<1.22              # pandas 2.2.0 needs numpy>=1.26 on Python 3.12"
+      },
+      {
+        "name": "fastapi",
+        "specifier": "==0.115.0",
+        "extras": [],
+        "marker": null,
+        "line": 6,
+        "raw": "fastapi==0.115.0"
+      },
+      {
+        "name": "fastapi",
+        "specifier": ">=0.110",
+        "extras": [],
+        "marker": null,
+        "line": 7,
+        "raw": "fastapi>=0.110          # duplicate declaration"
+      }
+    ],
+    "errors": [
+      {
+        "line": 8,
+        "text": "not a valid line!!      # malformed",
+        "message": "Expected semicolon (after name with no version specifier) or end\n    not a valid line!!\n        ^"
+      }
+    ],
+    "unsupported": [],
+    "duplicates": {
+      "fastapi": [
+        6,
+        7
+      ]
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "name": "requests",
+        "version": "2.19.0",
+        "direct": true,
+        "depth": 1
+      },
+      {
+        "name": "urllib3",
+        "version": "2.8.0",
+        "direct": true,
+        "depth": 1
+      },
+      {
+        "name": "pandas",
+        "version": "2.2.0",
+        "direct": true,
+        "depth": 1
+      },
+      {
+        "name": "numpy",
+        "version": "1.21.6",
+        "direct": true,
+        "depth": 1
+      },
+      {
+        "name": "fastapi",
+        "version": "0.115.0",
+        "direct": true,
+        "depth": 1
+      },
+      {
+        "name": "chardet",
+        "version": "3.0.4",
+        "direct": false,
+        "depth": 2
+      },
+      {
+        "name": "idna",
+        "version": "2.7",
+        "direct": false,
+        "depth": 2
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20",
+        "direct": false,
+        "depth": 2
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0",
+        "direct": false,
+        "depth": 2
+      },
+      {
+        "name": "pytz",
+        "version": "2026.6",
+        "direct": false,
+        "depth": 2
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6",
+        "direct": false,
+        "depth": 2
+      },
+      {
+        "name": "starlette",
+        "version": "0.38.6",
+        "direct": false,
+        "depth": 2
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4",
+        "direct": false,
+        "depth": 2
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "direct": false,
+        "depth": 2
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0",
+        "direct": false,
+        "depth": 3
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "direct": false,
+        "depth": 3
+      },
+      {
+        "name": "pydantic-core",
+        "version": "2.50.5",
+        "direct": false,
+        "depth": 3
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5",
+        "direct": false,
+        "depth": 3
+      }
+    ],
+    "edges": [
+      {
+        "parent": "<root>",
+        "child": "fastapi",
+        "specifier": ">=0.110"
+      },
+      {
+        "parent": "<root>",
+        "child": "fastapi",
+        "specifier": "==0.115.0"
+      },
+      {
+        "parent": "<root>",
+        "child": "numpy",
+        "specifier": "<1.22"
+      },
+      {
+        "parent": "<root>",
+        "child": "pandas",
+        "specifier": "==2.2.0"
+      },
+      {
+        "parent": "<root>",
+        "child": "requests",
+        "specifier": "==2.19.0"
+      },
+      {
+        "parent": "<root>",
+        "child": "urllib3",
+        "specifier": ">=2.0"
+      },
+      {
+        "parent": "anyio",
+        "child": "idna",
+        "specifier": ">=2.8"
+      },
+      {
+        "parent": "anyio",
+        "child": "typing-extensions",
+        "specifier": ">=4.16.0"
+      },
+      {
+        "parent": "fastapi",
+        "child": "pydantic",
+        "specifier": "!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4"
+      },
+      {
+        "parent": "fastapi",
+        "child": "starlette",
+        "specifier": "<0.39.0,>=0.37.2"
+      },
+      {
+        "parent": "fastapi",
+        "child": "typing-extensions",
+        "specifier": ">=4.8.0"
+      },
+      {
+        "parent": "pandas",
+        "child": "numpy",
+        "specifier": "<2,>=1.26.0"
+      },
+      {
+        "parent": "pandas",
+        "child": "python-dateutil",
+        "specifier": ">=2.8.2"
+      },
+      {
+        "parent": "pandas",
+        "child": "pytz",
+        "specifier": ">=2020.1"
+      },
+      {
+        "parent": "pandas",
+        "child": "tzdata",
+        "specifier": ">=2022.7"
+      },
+      {
+        "parent": "pydantic",
+        "child": "annotated-types",
+        "specifier": ">=0.6.0"
+      },
+      {
+        "parent": "pydantic",
+        "child": "pydantic-core",
+        "specifier": "==2.50.5"
+      },
+      {
+        "parent": "pydantic",
+        "child": "typing-extensions",
+        "specifier": ">=4.16.0"
+      },
+      {
+        "parent": "pydantic",
+        "child": "typing-inspection",
+        "specifier": ">=0.4.4"
+      },
+      {
+        "parent": "pydantic-core",
+        "child": "typing-extensions",
+        "specifier": ">=4.16.0"
+      },
+      {
+        "parent": "python-dateutil",
+        "child": "tzdata",
+        "specifier": ""
+      },
+      {
+        "parent": "requests",
+        "child": "certifi",
+        "specifier": ">=2017.4.17"
+      },
+      {
+        "parent": "requests",
+        "child": "chardet",
+        "specifier": "<3.1.0,>=3.0.2"
+      },
+      {
+        "parent": "requests",
+        "child": "idna",
+        "specifier": "<2.8,>=2.5"
+      },
+      {
+        "parent": "requests",
+        "child": "urllib3",
+        "specifier": "<1.24,>=1.21.1"
+      },
+      {
+        "parent": "starlette",
+        "child": "anyio",
+        "specifier": "<5,>=3.4.0"
+      },
+      {
+        "parent": "typing-inspection",
+        "child": "typing-extensions",
+        "specifier": ">=4.15.0"
+      }
+    ],
+    "not_found": [],
+    "missing_metadata": [],
+    "truncated": false
+  },
+  "conflicts": [
+    {
+      "package": "idna",
+      "demands": [
+        {
+          "parent": "requests",
+          "parent_version": "2.19.0",
+          "specifier": "<2.8,>=2.5"
+        },
+        {
+          "parent": "anyio",
+          "parent_version": "4.16.0",
+          "specifier": ">=2.8"
+        }
+      ],
+      "message": "No version of idna satisfies: requests 2.19.0 wants <2.8,>=2.5; anyio 4.16.0 wants >=2.8"
+    },
+    {
+      "package": "numpy",
+      "demands": [
+        {
+          "parent": "<root>",
+          "parent_version": null,
+          "specifier": "<1.22"
+        },
+        {
+          "parent": "pandas",
+          "parent_version": "2.2.0",
+          "specifier": "<2,>=1.26.0"
+        }
+      ],
+      "message": "No version of numpy satisfies: your project wants <1.22; pandas 2.2.0 wants <2,>=1.26.0"
+    },
+    {
+      "package": "urllib3",
+      "demands": [
+        {
+          "parent": "<root>",
+          "parent_version": null,
+          "specifier": ">=2.0"
+        },
+        {
+          "parent": "requests",
+          "parent_version": "2.19.0",
+          "specifier": "<1.24,>=1.21.1"
+        }
+      ],
+      "message": "No version of urllib3 satisfies: your project wants >=2.0; requests 2.19.0 wants <1.24,>=1.21.1"
+    }
+  ],
+  "cycles": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "aliases": [
+        "CVE-2024-47081",
+        "PYSEC-2026-1872"
+      ],
+      "package": "requests",
+      "version": "2.19.0",
+      "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+      "severity": "MODERATE",
+      "affected_ranges": [
+        ">=0, <2.32.4"
+      ],
+      "fixed_versions": [
+        "2.32.4"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "aliases": [
+        "CVE-2024-35195",
+        "PYSEC-2026-1873"
+      ],
+      "package": "requests",
+      "version": "2.19.0",
+      "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+      "severity": "MODERATE",
+      "affected_ranges": [
+        ">=0, <2.32.0"
+      ],
+      "fixed_versions": [
+        "2.32.0"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "aliases": [
+        "CVE-2026-25645",
+        "PYSEC-2026-2275"
+      ],
+      "package": "requests",
+      "version": "2.19.0",
+      "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+      "severity": "MODERATE",
+      "affected_ranges": [
+        ">=0, <2.33.0"
+      ],
+      "fixed_versions": [
+        "2.33.0"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "aliases": [
+        "CVE-2023-32681",
+        "PYSEC-2023-74"
+      ],
+      "package": "requests",
+      "version": "2.19.0",
+      "summary": "Unintended leak of Proxy-Authorization header in requests",
+      "severity": "MODERATE",
+      "affected_ranges": [
+        ">=2.3.0, <2.31.0"
+      ],
+      "fixed_versions": [
+        "2.31.0"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-x84v-xcm2-53pg",
+      "aliases": [
+        "CVE-2018-18074",
+        "PYSEC-2018-28"
+      ],
+      "package": "requests",
+      "version": "2.19.0",
+      "summary": "Insufficiently Protected Credentials in Requests",
+      "severity": "HIGH",
+      "affected_ranges": [
+        ">=0, <2.20.0"
+      ],
+      "fixed_versions": [
+        "2.20.0"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-fpfv-jqm9-f5jm",
+      "aliases": [
+        "CVE-2021-34141",
+        "PYSEC-2021-855"
+      ],
+      "package": "numpy",
+      "version": "1.21.6",
+      "summary": "Incorrect Comparison in NumPy",
+      "severity": "MODERATE",
+      "affected_ranges": [
+        ">=0, <1.22"
+      ],
+      "fixed_versions": [
+        "1.22"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-65pc-fj4g-8rjx",
+      "aliases": [
+        "CVE-2026-45409",
+        "PYSEC-2026-215"
+      ],
+      "package": "idna",
+      "version": "2.7",
+      "summary": "Internationalized Domain Names in Applications (IDNA): Specially crafted inputs to idna.encode() can bypass CVE-2024-3651 fix",
+      "severity": "MODERATE",
+      "affected_ranges": [
+        ">=0, <3.15"
+      ],
+      "fixed_versions": [
+        "3.15"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-jjg7-2v4v-x38h",
+      "aliases": [
+        "CVE-2024-3651",
+        "PYSEC-2024-60"
+      ],
+      "package": "idna",
+      "version": "2.7",
+      "summary": "Internationalized Domain Names in Applications (IDNA) vulnerable to denial of service from specially crafted inputs to idna.encode",
+      "severity": "MODERATE",
+      "affected_ranges": [
+        ">=0, <3.7"
+      ],
+      "fixed_versions": [
+        "3.7"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-2c2j-9gv5-cj73",
+      "aliases": [
+        "CVE-2025-54121",
+        "PYSEC-2026-1941"
+      ],
+      "package": "starlette",
+      "version": "0.38.6",
+      "summary": "Starlette has possible denial-of-service vector when parsing large files in multipart forms",
+      "severity": "MODERATE",
+      "affected_ranges": [
+        ">=0, <0.47.2"
+      ],
+      "fixed_versions": [
+        "0.47.2"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-82w8-qh3p-5jfq",
+      "aliases": [
+        "CVE-2026-54283",
+        "PYSEC-2026-249"
+      ],
+      "package": "starlette",
+      "version": "0.38.6",
+      "summary": "Starlette: request.form() limits silently ignored for application/x-www-form-urlencoded enable DoS",
+      "severity": "HIGH",
+      "affected_ranges": [
+        ">=0.4.1, <1.3.1"
+      ],
+      "fixed_versions": [
+        "1.3.1"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-86qp-5c8j-p5mr",
+      "aliases": [
+        "CVE-2026-48710",
+        "PYSEC-2026-161",
+        "X41-2026-002"
+      ],
+      "package": "starlette",
+      "version": "0.38.6",
+      "summary": "Starlette has missing Host header validation that poisons request.url.path, bypassing path-based security checks",
+      "severity": "MODERATE",
+      "affected_ranges": [
+        ">=0, <1.0.1"
+      ],
+      "fixed_versions": [
+        "1.0.1"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-f96h-pmfr-66vw",
+      "aliases": [
+        "CVE-2024-47874",
+        "PYSEC-2026-1943"
+      ],
+      "package": "starlette",
+      "version": "0.38.6",
+      "summary": "Starlette Denial of service (DoS) via multipart/form-data",
+      "severity": "HIGH",
+      "affected_ranges": [
+        ">=0, <0.40.0"
+      ],
+      "fixed_versions": [
+        "0.40.0"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-jp82-jpqv-5vv3",
+      "aliases": [
+        "CVE-2026-54282",
+        "PYSEC-2026-248"
+      ],
+      "package": "starlette",
+      "version": "0.38.6",
+      "summary": "Starlette: Unvalidated request path concatenated into authority poisons request.url.hostname",
+      "severity": "LOW",
+      "affected_ranges": [
+        ">=0, <1.3.0"
+      ],
+      "fixed_versions": [
+        "1.3.0"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-wqp7-x3pw-xc5r",
+      "aliases": [
+        "CVE-2026-48818",
+        "PYSEC-2026-2281"
+      ],
+      "package": "starlette",
+      "version": "0.38.6",
+      "summary": "Starlette: SSRF and NTLM credential theft via UNC paths in StaticFiles on Windows",
+      "severity": "HIGH",
+      "affected_ranges": [
+        ">=0, <1.1.0"
+      ],
+      "fixed_versions": [
+        "1.1.0"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    },
+    {
+      "id": "GHSA-x746-7m8f-x49c",
+      "aliases": [
+        "CVE-2026-48817",
+        "PYSEC-2026-2280"
+      ],
+      "package": "starlette",
+      "version": "0.38.6",
+      "summary": "Starlette: Arbitrary HTTP method dispatched to `HTTPEndpoint` attributes via `getattr`",
+      "severity": "MODERATE",
+      "affected_ranges": [
+        ">=0, <1.1.0"
+      ],
+      "fixed_versions": [
+        "1.1.0"
+      ],
+      "source": "OSV",
+      "fetched_at": "2026-12-03T13:27:30+00:00"
+    }
+  ],
+  "recommendations": [
+    {
+      "package": "annotated-types",
+      "current": "0.8.0",
+      "latest": "0.8.0",
+      "suggested": null,
+      "status": "up_to_date",
+      "direct": false,
+      "reason": "already on the latest stable release"
+    },
+    {
+      "package": "anyio",
+      "current": "4.16.0",
+      "latest": "4.16.0",
+      "suggested": null,
+      "status": "up_to_date",
+      "direct": false,
+      "reason": "already on the latest stable release"
+    },
+    {
+      "package": "certifi",
+      "current": "2026.11.20",
+      "latest": "2026.11.20",
+      "suggested": null,
+      "status": "up_to_date",
+      "direct": false,
+      "reason": "already on the latest stable release"
+    },
+    {
+      "package": "chardet",
+      "current": "3.0.4",
+      "latest": "7.7.0",
+      "suggested": null,
+      "status": "blocked",
+      "direct": false,
+      "reason": "newer 7.7.0 exists but is blocked by: requests (<3.1.0,>=3.0.2)"
+    },
+    {
+      "package": "fastapi",
+      "current": "0.115.0",
+      "latest": "0.165.1",
+      "suggested": "0.165.1",
+      "status": "upgrade",
+      "direct": true,
+      "reason": "0.165.1 is the newest version allowed by every other package in the graph; verified against declared constraints only, not runtime-tested"
+    },
+    {
+      "package": "idna",
+      "current": "2.7",
+      "latest": "3.20",
+      "suggested": null,
+      "status": "vulnerable_no_safe_version",
+      "direct": false,
+      "reason": "2.7 has known advisories and no newer allowed version is advisory-free; held back by: requests (<2.8,>=2.5)"
+    },
+    {
+      "package": "numpy",
+      "current": "1.21.6",
+      "latest": "2.5.5",
+      "suggested": "1.26.4",
+      "status": "upgrade",
+      "direct": true,
+      "reason": "1.21.6 has known advisories; 1.26.4 has none in OSV; 1.26.4 is the newest version allowed by every other package in the graph; latest 2.5.5 is blocked by: pandas (<2,>=1.26.0); verified against declared constraints only, not runtime-tested"
+    },
+    {
+      "package": "pandas",
+      "current": "2.2.0",
+      "latest": "3.1.2",
+      "suggested": "3.1.2",
+      "status": "upgrade",
+      "direct": true,
+      "reason": "3.1.2 is the newest version allowed by every other package in the graph; verified against declared constraints only, not runtime-tested"
+    },
+    {
+      "package": "pydantic",
+      "current": "2.14.4",
+      "latest": "2.14.4",
+      "suggested": null,
+      "status": "up_to_date",
+      "direct": false,
+      "reason": "already on the latest stable release"
+    },
+    {
+      "package": "pydantic-core",
+      "current": "2.50.5",
+      "latest": "2.50.5",
+      "suggested": null,
+      "status": "up_to_date",
+      "direct": false,
+      "reason": "already on the latest stable release"
+    },
+    {
+      "package": "python-dateutil",
+      "current": "4.0.0",
+      "latest": "4.0.0",
+      "suggested": null,
+      "status": "up_to_date",
+      "direct": false,
+      "reason": "already on the latest stable release"
+    },
+    {
+      "package": "pytz",
+      "current": "2026.6",
+      "latest": "2026.6",
+      "suggested": null,
+      "status": "up_to_date",
+      "direct": false,
+      "reason": "already on the latest stable release"
+    },
+    {
+      "package": "requests",
+      "current": "2.19.0",
+      "latest": "2.34.2",
+      "suggested": "2.34.2",
+      "status": "upgrade",
+      "direct": true,
+      "reason": "2.19.0 has known advisories; 2.34.2 has none in OSV; 2.34.2 is the newest version allowed by every other package in the graph; verified against declared constraints only, not runtime-tested"
+    },
+    {
+      "package": "starlette",
+      "current": "0.38.6",
+      "latest": "1.10.0",
+      "suggested": null,
+      "status": "vulnerable_no_safe_version",
+      "direct": false,
+      "reason": "0.38.6 has known advisories and no newer allowed version is advisory-free; held back by: fastapi (<0.39.0,>=0.37.2)"
+    },
+    {
+      "package": "typing-extensions",
+      "current": "4.16.0",
+      "latest": "4.16.0",
+      "suggested": null,
+      "status": "up_to_date",
+      "direct": false,
+      "reason": "already on the latest stable release"
+    },
+    {
+      "package": "typing-inspection",
+      "current": "0.4.5",
+      "latest": "0.4.5",
+      "suggested": null,
+      "status": "up_to_date",
+      "direct": false,
+      "reason": "already on the latest stable release"
+    },
+    {
+      "package": "tzdata",
+      "current": "2026.6",
+      "latest": "2026.6",
+      "suggested": null,
+      "status": "up_to_date",
+      "direct": false,
+      "reason": "already on the latest stable release"
+    },
+    {
+      "package": "urllib3",
+      "current": "2.8.0",
+      "latest": "2.8.0",
+      "suggested": null,
+      "status": "up_to_date",
+      "direct": true,
+      "reason": "already on the latest stable release"
+    }
+  ],
+  "notes": [
+    "Resolution is greedy (latest compatible); conflicts are reported under that selection.",
+    "Suggested versions are checked against declared constraints and OSV, not runtime-tested."
+  ]
+}

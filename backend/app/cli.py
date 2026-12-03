@@ -23,7 +23,7 @@ from app.analyzers.report import build_report
 
 MAX_BYTES = 256 * 1024
 SEV_ICON = {"CRITICAL": "🟥", "HIGH": "🟧", "MODERATE": "🟨", "MEDIUM": "🟨", "LOW": "🟦"}
-STATUS_ICON = {"upgrade": "⬆️ ", "blocked": "⛔", "vulnerable_no_safe_version": "🚨", "up_to_date": "✅"}
+STATUS_ICON = {"upgrade": "⬆️ ", "blocked": "⛔", "vulnerable_no_safe_version": "🚨", "conflict": "❌", "up_to_date": "✅"}
 
 
 def scan(path: Path, json_out: Path | None, check_vulns: bool) -> int:

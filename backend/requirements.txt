@@ -1,3 +1,13 @@
+# analysis engine
 packaging>=24
 httpx>=0.27
+# API + database
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic-settings>=2.4
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg[binary]>=3.2
+# tests
 pytest>=8

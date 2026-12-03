@@ -53,6 +53,7 @@ def recommend(
     bad = vulnerable_set(to_check, osv)
 
     # 4. Decide per package.
+    conflicted = {c.package: c for c in graph.conflicts}
     recs: list[Recommendation] = []
     for name, p in sorted(plans.items()):
         current, latest = p["current"], p["latest"]
@@ -62,7 +63,17 @@ def recommend(
         is_vuln = name in vulnerable_now
         direct = graph.nodes[name].direct
 
-        if safe is not None and safe > current:
+        if name in conflicted:
+            # No single version satisfies everyone, so an upgrade suggestion would
+            # be meaningless. Point at the packages that need to change instead.
+            parents = sorted({d.parent for d in conflicted[name].demands})
+            status = "conflict"
+            why = [f"version conflict between {', '.join(parents)}; resolve it by "
+                   f"upgrading or relaxing one of those first"]
+            if is_vuln:
+                why.append(f"{current} also has known advisories")
+            safe = None
+        elif safe is not None and safe > current:
             status = "upgrade"
             why = [f"{safe} is the newest version allowed by every other package in the graph"]
             if is_vuln:

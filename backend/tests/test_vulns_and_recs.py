@@ -67,3 +67,11 @@ def test_vulnerable_with_no_safe_option():
 def test_up_to_date():
     g, meta = _graph("a\n", {"a": {"1.0": [], "2.0": []}})
     assert recommend(g, set(), meta, FakeOSVClient({}))[0].status == "up_to_date"
+
+
+def test_conflicted_package_gets_conflict_status_not_upgrade():
+    idx = {"a": {"1.0": ["x>=2"]}, "b": {"1.0": ["x<2"]}, "x": {"1.0": [], "2.0": []}}
+    g, meta = _graph("a\nb\n", idx)
+    rec = next(r for r in recommend(g, {"x"}, meta, FakeOSVClient({})) if r.package == "x")
+    assert rec.status == "conflict" and rec.suggested is None
+    assert "a" in rec.reason and "b" in rec.reason

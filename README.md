@@ -6,7 +6,7 @@ DependencyDoctor analyses Python dependency manifests (`requirements.txt`, `pypr
 
 ## Status
 
-🚧 Week 1 — parsing engine in progress. See [docs/requirements.md](docs/requirements.md) and [docs/decisions.md](docs/decisions.md).
+✅ Analysis engine + REST API working. 🚧 Next: frontend, auth, Docker, CI. See [docs/requirements.md](docs/requirements.md) and [docs/decisions.md](docs/decisions.md).
 
 ## Features (planned)
 
@@ -70,4 +70,39 @@ docs/
 
 ## Getting started
 
-_Coming on Day 2 (FastAPI + PostgreSQL setup) and Day 28 (Docker Compose)._
+```bash
+cd backend
+pip install -r requirements.txt
+pytest -q                                            # 35 tests, no network needed
+```
+
+### CLI
+
+```bash
+python -m app.cli scan ../sample_projects/conflicting/requirements.txt --json report.json
+```
+
+### API
+
+```bash
+docker compose up -d db                      # from repo root: Postgres 16
+cp ../.env.example .env                      # points the app at Postgres
+alembic upgrade head                         # create tables
+uvicorn app.main:app --reload                # http://localhost:8000/docs
+```
+
+Without Docker, skip the first two lines: the app falls back to a local SQLite file.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/projects` | Create a project |
+| GET | `/api/v1/projects/{id}/scans` | Scan history |
+| POST | `/api/v1/projects/{id}/upload` | Upload a manifest → pending scan |
+| POST | `/api/v1/scans/{id}/start` | Start scan (202, runs in background) |
+| GET | `/api/v1/scans/{id}` | Status + summary |
+| GET | `/api/v1/scans/{id}/dependencies` | Resolved packages (paginated) |
+| GET | `/api/v1/scans/{id}/graph` | Nodes + edges |
+| GET | `/api/v1/scans/{id}/conflicts` | Conflicts + cycles |
+| GET | `/api/v1/scans/{id}/vulnerabilities` | OSV advisories |
+| GET | `/api/v1/scans/{id}/recommendations` | Upgrade suggestions |
+| GET | `/api/v1/scans/{id}/report` | Download full JSON report |

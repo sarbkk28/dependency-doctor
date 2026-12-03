@@ -101,6 +101,6 @@ class Recommendation:
     current: str
     latest: str
     suggested: str | None
-    status: str       # upgrade | blocked | vulnerable_no_safe_version | up_to_date
+    status: str       # upgrade | blocked | conflict | vulnerable_no_safe_version | up_to_date
     direct: bool
     reason: str
