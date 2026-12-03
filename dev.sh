@@ -11,7 +11,7 @@ echo "2/4  Installing dependencies"
 (cd frontend && npm install --silent)
 echo "3/4  Starting database + backend"
 if grep -q postgresql backend/.env 2>/dev/null; then
-  docker compose up -d --wait db >/dev/null
+  docker compose up -d --wait db >/dev/null 2>&1 || { docker compose down >/dev/null 2>&1; docker compose up -d --wait db >/dev/null; }
 fi
 (cd backend && alembic upgrade head >/dev/null && \
   nohup uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/backend.log 2>&1 &)
