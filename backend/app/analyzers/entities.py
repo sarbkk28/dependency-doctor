@@ -75,3 +75,32 @@ class GraphResult:
     missing_metadata: list[str] = field(default_factory=list)   # "pkg==ver" with no requires_dist
     truncated: bool = False                                      # hit depth / node cap
     restarts: int = 0                                            # resolver restarts used
+
+
+# ---------- Module C: vulnerabilities ----------
+
+@dataclass
+class Vulnerability:
+    id: str                       # e.g. GHSA-x84v-xcm2-53pg
+    aliases: list[str]            # e.g. CVE-2018-18074, PYSEC-...
+    package: str
+    version: str                  # the affected version we resolved
+    summary: str
+    severity: str                 # LOW / MODERATE / HIGH / CRITICAL / UNKNOWN
+    affected_ranges: list[str]
+    fixed_versions: list[str]
+    source: str                   # "OSV"
+    fetched_at: str               # ISO timestamp, UTC
+
+
+# ---------- Module D: recommendations ----------
+
+@dataclass
+class Recommendation:
+    package: str
+    current: str
+    latest: str
+    suggested: str | None
+    status: str       # upgrade | blocked | vulnerable_no_safe_version | up_to_date
+    direct: bool
+    reason: str

@@ -17,3 +17,16 @@ class FakeMetadataClient:
 
     def requires(self, name, version):
         return self.index[name][str(version)]
+
+
+class FakeOSVClient:
+    """hits = {(name, version): [ids]}, records = {id: osv_json}"""
+
+    def __init__(self, hits: dict, records: dict | None = None):
+        self.hits, self.records = hits, records or {}
+
+    def query_batch(self, pairs):
+        return [self.hits.get(p, []) for p in pairs]
+
+    def get_vuln(self, vuln_id):
+        return self.records[vuln_id]
