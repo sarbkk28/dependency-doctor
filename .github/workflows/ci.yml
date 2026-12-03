@@ -20,7 +20,7 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.txt
       - run: pip install -r requirements.txt
-      - name: Run tests (no network needed: PyPI and OSV are faked)
+      - name: Run tests (PyPI and OSV are faked, no network)
         run: pytest -q
 
   frontend:
