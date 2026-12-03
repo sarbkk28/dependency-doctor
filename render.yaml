@@ -1,0 +1,16 @@
+# Render Blueprint: New > Blueprint > pick this repo. Free tier.
+services:
+  - type: web
+    name: dependency-doctor
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dependency-doctor-db
+          property: connectionString
+
+databases:
+  - name: dependency-doctor-db
+    plan: free

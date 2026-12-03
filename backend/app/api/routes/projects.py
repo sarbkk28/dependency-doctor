@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile, status
 from sqlalchemy.orm import Session
 
 from app import repositories as repo
+from app.analyzers.parser import parse_manifest
 from app.core.config import settings
 from app.database.session import get_db
 from app.schemas import ProjectCreate, ProjectOut, ScanOut
@@ -9,6 +10,7 @@ from app.schemas import ProjectCreate, ProjectOut, ScanOut
 router = APIRouter(prefix="/api/v1/projects", tags=["projects"])
 
 ALLOWED_SUFFIXES = (".txt", ".toml")
+MAX_DECLARED = 200   # real manifests rarely exceed ~100 direct dependencies
 
 
 def _project_or_404(db: Session, project_id: int):
@@ -53,4 +55,14 @@ async def upload_manifest(project_id: int, file: UploadFile, db: Session = Depen
     except UnicodeDecodeError:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "file must be UTF-8 text")
 
+    # Cheap sanity check before queueing a scan that may make hundreds of
+    # network calls: is this actually a dependency manifest?
+    parsed = parse_manifest(name, text)
+    if not parsed.deps:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                            "no valid requirements found in this file")
+    if len(parsed.deps) > MAX_DECLARED:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                            f"{len(parsed.deps)} dependencies declared; the limit is {MAX_DECLARED}. "
+                            "Is this really a requirements file?")
     return repo.create_scan(db, project_id, name, text)

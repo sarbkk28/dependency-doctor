@@ -1,3 +1,5 @@
+# Full stack:      docker compose up --build        -> http://localhost:8000
+# Database only:   docker compose up -d db          (for ./dev.sh)
 services:
   db:
     image: postgres:16
@@ -13,6 +15,17 @@ services:
       test: ["CMD-SHELL", "pg_isready -U dd -d dependency_doctor"]
       interval: 3s
       retries: 10
+
+  app:
+    build: .
+    profiles: ["full"]        # only started by `docker compose --profile full up`
+    environment:
+      DATABASE_URL: postgresql+psycopg://dd:dd@db:5432/dependency_doctor
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   pgdata:

@@ -93,3 +93,9 @@ def test_depth_cap():
     idx = {"a": {"1.0": ["b"]}, "b": {"1.0": ["c"]}, "c": {"1.0": []}}
     g = run("a\n", idx, max_depth=2)
     assert "c" not in g.nodes and g.truncated
+
+
+def test_unknown_packages_count_toward_lookup_budget():
+    manifest = "\n".join(f"ghost{i}" for i in range(50)) + "\n"
+    g = run(manifest, {}, max_nodes=10)
+    assert len(g.not_found) == 10 and g.truncated

@@ -31,6 +31,7 @@ def run_scan(scan_id: int, session_factory: sessionmaker, meta: MetadataClient, 
             _store(scan, report)
             scan.result = report
             scan.status = "completed"
+            scan.error_message = None   # a restart may have marked it failed meanwhile
         except Exception as exc:  # one bad scan must not crash the server
             log.exception("scan %s failed", scan_id)
             db.rollback()

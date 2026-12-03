@@ -130,3 +130,18 @@ def test_osv_outage_still_completes_with_warning(client):
     report = client.get(f"/api/v1/scans/{sid}/report").json()
     assert report["vulnerabilities"] == [] and "OSV unreachable" in report["warnings"][0]
     assert report["conflicts"]   # graph results still delivered
+
+
+def test_rejects_files_that_are_not_manifests(client):
+    words = "\n".join(f"word{i}" for i in range(500)).encode()   # e.g. a dictionary file
+    _, r = _upload(client, words)
+    assert r.status_code == 422 and "limit is 200" in r.json()["detail"]
+    _, r = _upload(client, b"# only comments\n\n")
+    assert r.status_code == 422 and "no valid requirements" in r.json()["detail"]
+
+
+def test_hosting_database_urls_get_psycopg_driver():
+    from app.core.config import Settings
+    assert Settings(database_url="postgres://u:p@h/db").database_url == "postgresql+psycopg://u:p@h/db"
+    assert Settings(database_url="postgresql://u:p@h/db").database_url == "postgresql+psycopg://u:p@h/db"
+    assert Settings(database_url="sqlite:///x.db").database_url == "sqlite:///x.db"

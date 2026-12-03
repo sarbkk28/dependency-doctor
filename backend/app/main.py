@@ -3,12 +3,16 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 
 from app import repositories as repo
 from app.api.routes import projects, scans
+from app.core.config import settings
 from app.database.session import SessionLocal
 
 logging.basicConfig(level=logging.INFO)
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 @asynccontextmanager
@@ -28,7 +32,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="DependencyDoctor",
     description="Analyse Python dependency manifests: graph, conflicts, vulnerabilities, upgrades.",
-    version="0.4.0",
+    version="1.0.0",
     lifespan=lifespan,
 )
 app.add_middleware(
@@ -46,9 +50,13 @@ def health():
     return {"status": "ok"}
 
 
-from fastapi.responses import RedirectResponse
-
-
-@app.get("/", include_in_schema=False)
-def root():
-    return RedirectResponse("/docs")
+# ---------- web UI ----------
+# In the Docker image the built React app lives in backend/static and FastAPI
+# serves it, so the whole product is one container on one port. In local dev
+# there is no static folder (Vite serves the UI), so "/" points at the API docs.
+if settings.static_dir.is_dir():
+    app.mount("/", StaticFiles(directory=settings.static_dir, html=True), name="ui")
+else:
+    @app.get("/", include_in_schema=False)
+    def root():
+        return RedirectResponse("/docs")

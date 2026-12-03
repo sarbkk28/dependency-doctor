@@ -133,7 +133,8 @@ def _bfs(declared, client, env, learned, max_depth, max_nodes, allow_restart=Tru
             continue
 
         # ----- first time: choose a version -----
-        if len(result.nodes) >= max_nodes:
+        # Every lookup costs network calls, including ones that 404, so all count.
+        if len(result.nodes) + len(result.not_found) >= max_nodes:
             result.truncated = True
             continue
         try:

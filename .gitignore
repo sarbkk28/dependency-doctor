@@ -13,3 +13,4 @@ dist/
 .vscode/
 report.json
 *.db
+backend/static/
