@@ -6,7 +6,7 @@ DependencyDoctor analyses Python dependency manifests (`requirements.txt`, `pypr
 
 ## Status
 
-✅ Analysis engine + REST API working. 🚧 Next: frontend, auth, Docker, CI. See [docs/requirements.md](docs/requirements.md) and [docs/decisions.md](docs/decisions.md).
+✅ Analysis engine, REST API and web UI working. 🚧 Next: Docker, CI, deploy. See [docs/requirements.md](docs/requirements.md) and [docs/decisions.md](docs/decisions.md).
 
 ## Features (planned)
 
@@ -92,6 +92,16 @@ uvicorn app.main:app --reload                # http://localhost:8000/docs
 ```
 
 Without Docker, skip the first two lines: the app falls back to a local SQLite file.
+
+### Web UI
+
+```bash
+cd frontend
+npm install
+npm run dev                                  # http://localhost:5173
+```
+
+Click **Try a sample** to scan a manifest with deliberate conflicts and vulnerabilities.
 
 | Method | Endpoint | Purpose |
 |---|---|---|

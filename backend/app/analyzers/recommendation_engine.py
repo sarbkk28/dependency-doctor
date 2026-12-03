@@ -66,7 +66,8 @@ def recommend(
         if name in conflicted:
             # No single version satisfies everyone, so an upgrade suggestion would
             # be meaningless. Point at the packages that need to change instead.
-            parents = sorted({d.parent for d in conflicted[name].demands})
+            parents = sorted({"your project" if d.parent == ROOT else d.parent
+                              for d in conflicted[name].demands})
             status = "conflict"
             why = [f"version conflict between {', '.join(parents)}; resolve it by "
                    f"upgrading or relaxing one of those first"]
