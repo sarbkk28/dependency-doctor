@@ -6,7 +6,7 @@
 
 Upload a `requirements.txt` or `pyproject.toml` and DependencyDoctor resolves the full dependency tree from PyPI metadata, finds version conflicts and names the packages that cause them, checks every resolved version against OSV security advisories, and suggests upgrades that are checked against the rest of the graph instead of just "latest".
 
-**Live demo:** _add your Render URL here_
+**Live demo:** https://dependency-doctor.onrender.com
 
 <!-- Add screenshots: docs/screenshots/conflicts.png, graph.png -->
 
