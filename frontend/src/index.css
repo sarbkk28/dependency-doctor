@@ -8,3 +8,9 @@
 body {
   @apply bg-stone-50 text-stone-900 antialiased;
 }
+
+/* React Flow follows the OS dark mode (color-scheme: light dark); the rest of
+   the page is light-only, so pin the graph to light to match. */
+.react-flow.react-flow {   /* doubled class: beats the library rule regardless of CSS order */
+  color-scheme: light;
+}
