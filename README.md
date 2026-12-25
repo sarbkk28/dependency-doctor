@@ -8,7 +8,9 @@ Upload a `requirements.txt` or `pyproject.toml` and DependencyDoctor resolves th
 
 **Live demo:** https://dependency-doctor.onrender.com
 
-<!-- Add screenshots: docs/screenshots/conflicts.png, graph.png -->
+![Conflicts and summary](docs/conflicts.png)
+
+![Dependency graph](docs/graph.png)
 
 ## What it finds
 
